@@ -1,0 +1,16 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 10
+      name: "Concurrent booking test"
+  processor: "./processor.js"
+
+scenarios:
+  - name: "Book random seat"
+    flow:
+      - post:
+          url: "/api/book"
+          json:
+            userId: "{{ $randomString() }}"
+            seatId: "{{ $randomNumber(1, 50) }}"
